@@ -177,7 +177,7 @@ const Dashboard = () => {
           </p>
           <div className="bg-slate-950/60 p-4 rounded-2xl border border-slate-800 text-xs text-slate-350 space-y-2">
             <p className="font-semibold text-slate-300">To start the backend, open a new terminal window and run:</p>
-            <pre className="font-mono text-indigo-300 p-2.5 rounded bg-slate-900 overflow-x-auto select-all">cd ai-learning-assistant/backend
+            <pre className="font-mono text-indigo-300 p-2.5 rounded bg-slate-900 overflow-x-auto select-all">cd C:\Users\look\Desktop\ai-learning-assistant\backend
 npm run dev</pre>
           </div>
         </div>

@@ -7,20 +7,26 @@ const connectDB = async () => {
     let dbUrl = process.env.MONGODB_URI;
 
     if (!dbUrl) {
-      // Only load mongodb-memory-server when no Atlas URI is provided (local dev only)
-      console.log('No MONGODB_URI environment variable found. Starting in-memory MongoDB server...');
-      const { MongoMemoryServer } = require('mongodb-memory-server');
-      mongoServer = await MongoMemoryServer.create({
-        instance: {
-          ip: '127.0.0.1' // Bind specifically to localhost to bypass Windows dynamic port block list
-        }
-      });
-      dbUrl = mongoServer.getUri();
-      console.log(`In-memory MongoDB Server started at: ${dbUrl}`);
+      // In production, MONGODB_URI must be set. In local dev, fall back to in-memory server.
+      try {
+        console.log('No MONGODB_URI environment variable found. Attempting to start in-memory MongoDB server...');
+        const { MongoMemoryServer } = require('mongodb-memory-server');
+        mongoServer = await MongoMemoryServer.create({
+          instance: {
+            ip: '127.0.0.1'
+          }
+        });
+        dbUrl = mongoServer.getUri();
+        console.log(`In-memory MongoDB Server started at: ${dbUrl}`);
+      } catch (memError) {
+        console.error('FATAL: MONGODB_URI is not set and mongodb-memory-server is not available.');
+        console.error('Please set MONGODB_URI environment variable with your MongoDB Atlas connection string.');
+        console.error('Example: mongodb+srv://user:pass@cluster0.xxxxx.mongodb.net/studyhub');
+        process.exit(1);
+      }
     }
 
     const conn = await mongoose.connect(dbUrl);
-
     console.log(`MongoDB Connected: ${conn.connection.host}`);
   } catch (error) {
     console.error(`Database Connection Error: ${error.message}`);
