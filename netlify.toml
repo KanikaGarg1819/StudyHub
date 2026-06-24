@@ -5,13 +5,13 @@
 
 [[redirects]]
   from = "/api/*"
-  to = "https://studyhub-api-ygc5.onrender.com"
+  to = "https://studyhub-api-ygc5.onrender.com/api/:splat"
   status = 200
   force = true
 
 [[redirects]]
   from = "/uploads/*"
-  to = "https://studyhub-api-ygc5.onrender.com"
+  to = "https://studyhub-api-ygc5.onrender.com/uploads/:splat"
   status = 200
   force = true
 
